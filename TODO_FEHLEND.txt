@@ -1,0 +1,44 @@
+SWIFFERS - Was noch fehlt / offene Aufgaben
+==========================================
+
+1. Echte UI-Abnahme (hoch)
+   - SWIFFERS.exe starten und Chat, Bild-Upload, Tool-Freigabe („Erstelle notiz.txt …"), Diff-Anzeige, Projektordner pro Chat, Befehl run_command mit Freigabe, Workspace-Panel und Verlauf im nativen Fenster end-to-end prüfen.
+   - Ordner-Dialog pro Chat testen (Ordner wählen, Befehle/Dateien nur dort ausführen, Verlaufseinträge zeigen ihren Projektordner).
+
+2. Engine-Performance (mittel)
+   - Flash-Attention (-fa) und Vision-Tokens (--image-min-tokens) testen.
+   - Systemprompt ggf. verkürzen, um Prompt-Eval zu senken.
+   - GPU-Fremdlast vermeiden (GTX 1050 Ti, 4 GB).
+
+3. Eigenes Modell / Forschung (mittel)
+   - Korpus, Tokenizer 4096 und model_tiny-Baseline (6000 Steps, Val-Loss 3,867) sind erledigt; für längere Läufe Resume/Skalierung testen.
+   - KV-Cache in Transformer und Generator einbauen; Geschwindigkeit messen.
+   - Instruction-Tuning und Evaluation.
+   - Optional: automatische Fortsetzung extrem langer Tool-Dateien (>3072 Tokens) in mehreren Runden.
+
+4. Dateiformate / Audit-Log (niedrig)
+   - PDF/DOCX-Import (Python-Pakete wie pypdf, python-docx erst bei Bedarf).
+   - Audit-Log für Datei-Änderungen.
+
+5. Aufräumen / Release (niedrig)
+   - Alte Qwen2.5-VL-3B-Fallback-Dateien (~2,77 GB) in models/ nach Freigabe löschen.
+   - Git-Identität setzen (user.name/user.email) und ersten Commit erstellen.
+   - Start.bat-Prüfung: prefers SWIFFERS.exe; alte Python-Prozesse (PID 30356/22204, cmd 804 auf Port 8765) ggf. beenden vor Erststart.
+
+Nicht mehr nötig (bereits erledigt):
+- Native C++/WebView2-Hülle (SWIFFERS.exe + build.ps1) ist fertig.
+- Tauri-2/React-Umbau ist optional und blockiert (kein Rust/MSVC), aber nicht mehr erforderlich.
+- Diff-Anzeige, Datei-Panel, Freigabe-Workflow, Bilder, Qwen3-VL-4B-Engine sind fertig.
+
+Erledigt (24.12.):
+- Projektordner pro Chat (SQLite `conversations.workspace`, API, UI-Auswahl,
+  Ordner wird beim Chat aktiviert).
+- KI-Befehle über `run_command` (Freigabe-Dialog, Ausführung im Chat-Ordner,
+  Tool-Protokoll/Beispiel-Chip).
+- Nativer Windows-Ordnerdialog (`POST /api/workspace/pick`, tkinter, Browser-Dialog als Fallback).
+- Eigener Korpus (Gutenberg DE/EN, 90,6 MB), Tokenizer 4096, `model_tiny` 6000 Steps
+  trainiert (Val-Loss 3,867, PPL 47,8, `checkpoints/corpus/final.pt`).
+- Tool-Aufrufe: 3072-Token-Puffer, Fehlermeldung bei abgeschnittenem Tool-JSON,
+  Erkennung von Tool-Aufrufen nach Vorwort; live mit `run_command` und `write_file` geprüft.
+
+Tests: 119 bestanden, 1 übersprungen (Symlink unter Windows).

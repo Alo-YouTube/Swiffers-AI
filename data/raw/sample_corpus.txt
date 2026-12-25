@@ -1,0 +1,48 @@
+Guten Morgen! Wie geht es dir heute?
+Mir geht es gut, danke. Ich freue mich auf unsere Zusammenarbeit.
+
+Sprache ist ein mächtiges Werkzeug. Sie ermöglicht es uns, Gedanken zu teilen, Fragen zu stellen und gemeinsam Lösungen zu finden.
+Ein gutes Sprachmodell lernt aus vielen Beispielen, wie Wörter und Sätze zusammenhängen.
+
+Der schnelle braune Fuchs springt über den faulen Hund.
+Zwölf Boxkämpfer jagen Eva quer über den großen Sylter Deich.
+Die Sonne scheint heute sehr schön über der Stadt München.
+Wir entwickeln eine eigene künstliche Intelligenz, die vollständig lokal auf diesem Computer läuft.
+
+Zahlen spielen ebenfalls eine wichtige Rolle: 0, 1, 2, 3, 42, 100, 1234 und 9876543210.
+Im Jahr 2026 kostet ein Kaffee vielleicht 3,50 Euro. Das sind etwa 350 Cent.
+
+The quick brown fox jumps over the lazy dog.
+Pack my box with five dozen liquor jugs.
+Sphinx of black quartz, judge my vow!
+A language model predicts the next token from the tokens it has already seen.
+
+Code ist auch Sprache. Zum Beispiel:
+def add(a, b):
+    return a + b
+
+print(add(2, 3))
+
+Bitte erkläre mir diesen Code. Was macht die Funktion add?
+Die Funktion add nimmt zwei Argumente entgegen und gibt deren Summe zurück.
+
+Frage: Wie viele Einwohner hat Berlin?
+Antwort: Berlin hat etwa 3,9 Millionen Einwohner.
+
+Schreibe eine kurze Zusammenfassung über die Vorteile lokaler KI-Systeme.
+Lokale KI-Systeme schützen die Privatsphäre, funktionieren ohne Internetverbindung und geben dem Nutzer die Kontrolle über seine Daten.
+
+Nummern: 007, 1984, 2026, 404, 500, 3.14159 und 2,71828.
+Zeichen: ! ? . , ; : ( ) [ ] { } < > " ' - _ + = / \ | @ # $ % ^ & * ~
+Umlaute: ä ö ü Ä Ö Ü ß. Groß- und Kleinschreibung: Hallo, hallo, HALLO.
+
+Zeilenumbrüche,
+Tabellen und
+Aufzählungen:
+- Erster Punkt
+- Zweiter Punkt
+- Dritter Punkt
+
+Das ist ein Absatz mit einem sehr langen Satz, der mehrere Teilsätze, Kommas, Gedankenstriche und verschiedene Wörter enthält, damit der Tokenizer das Verhalten bei längeren Texten testen kann.
+Dieser zweite Satz enthält Wiederholungen: Test, Test, Test, und noch einmal Test.
+Und noch ein kurzer Satz.

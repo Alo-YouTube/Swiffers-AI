@@ -1,0 +1,59 @@
+{
+  "python": {
+    "version": "3.14.7",
+    "implementation": "CPython",
+    "executable": "D:\\LLM\\SWIFFERS\\.venv\\Scripts\\python.exe",
+    "in_venv": true
+  },
+  "os": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64"
+  },
+  "tools": {
+    "git": "git version 2.54.0.windows.1",
+    "node": "v24.15.0",
+    "npm": "11.12.1",
+    "rustc": null,
+    "cargo": null,
+    "code": "1.143.1"
+  },
+  "packages": {
+    "torch": "2.12.1+cu126",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0"
+  },
+  "cuda": {
+    "available": true,
+    "torch_version": "2.12.1+cu126",
+    "cuda_build": "12.6",
+    "device_count": 1,
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce GTX 1050 Ti",
+        "compute_capability": "6.1",
+        "total_vram_gb": 4.0,
+        "free_vram_gb": 3.28,
+        "multi_processor_count": 6,
+        "bf16_supported_flag": true
+      }
+    ],
+    "arch_list": [
+      "sm_50",
+      "sm_60",
+      "sm_61",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90"
+    ]
+  },
+  "warnings": [
+    "Rust toolchain not found: required later for Tauri (Phase 7). A C++ build toolchain (MSVC) is also required.",
+    "MSVC cl.exe not found in PATH: install VS Build Tools for Tauri/Rust.",
+    "Windows PowerShell may block npm.ps1: use npm.cmd or fix the execution policy."
+  ]
+}

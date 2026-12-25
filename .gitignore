@@ -1,0 +1,70 @@
+# Python
+.venv/
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Caches / logs / temporary files
+.cache/
+*.log
+
+# Data (large or generated files are not committed)
+data/raw/*
+!data/raw/README.md
+!data/raw/SOURCES.md
+!data/raw/sample_corpus.txt
+data/processed/*
+!data/processed/.gitkeep
+data/tokenized/*
+!data/tokenized/.gitkeep
+!data/tokenized/tokenizer_demo.json
+
+# Model checkpoints and exports
+checkpoints/*
+!checkpoints/.gitkeep
+*.pt
+*.pth
+*.safetensors
+
+# Local runtime data
+*.db
+*.sqlite
+*.sqlite3
+data/uploads/
+data/logs/
+data/webview2/
+
+# Local LLM engine (downloaded binaries/weights, not committed)
+tools/llama.cpp/
+models/
+
+# Native C++ shell (WebView2 SDK + build output)
+third_party/
+native/build/
+native/*.res
+SWIFFERS.exe
+WebView2Loader.dll
+
+# User workspace for file tools
+workspace/*
+!workspace/.gitkeep
+!workspace/README.md
+
+# Desktop / Tauri
+desktop/node_modules/
+desktop/dist/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

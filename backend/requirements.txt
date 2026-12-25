@@ -1,0 +1,8 @@
+# Backend-Abhängigkeiten (Phase 6). Installation in die Projekt-venv:
+#   .\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+# Python 3.14.7, geprüft am 2026-12-23.
+fastapi>=0.168,<1
+uvicorn[standard]>=0.58,<1
+pydantic>=2.14,<3
+# Nur für die Backend-Tests (fastapi.testclient):
+httpx>=0.29,<1
