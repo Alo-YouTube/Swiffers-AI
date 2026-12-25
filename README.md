@@ -77,6 +77,8 @@ Details: [PROJECT_STATUS.md](PROJECT_STATUS.md) · [Roadmap](docs/ROADMAP.md)
 
 Der Offline-Installer `dist\Swiffers-Setup-0.4.0.exe` (ca. 2,9 GB) enthaelt die App inklusive portablem Python, llama.cpp, Modell und WebView2-Bootstrapper. Er installiert ohne Adminrechte nach `%LOCALAPPDATA%\Programs\Swiffers` und legt Startmenue-Eintraege an.
 
+Download: [GitHub Release v0.4.0](https://github.com/Alo-YouTube/Swiffers-AI/releases/tag/v0.4.0) – dort `Install-Swiffers.cmd` herunterladen und ausfuehren. Das Skript laedt die Installer-Teile automatisch, prueft die SHA256-Pruefsumme und startet die Installation.
+
 - Voraussetzung: Windows 10/11 x64, ca. 3 GB freier Speicher; empfohlen ist eine Vulkan-faehige GPU (getestet auf GTX 1050 Ti mit 4 GB VRAM)
 - WebView2 Runtime wird bei Bedarf automatisch nachinstalliert
 - Deinstallation ueber Windows-Einstellungen; `data\` und `workspace\` bleiben dabei erhalten
