@@ -73,6 +73,15 @@ Eigenständiges Projekt für einen lokalen KI-Assistenten auf Windows 11
 
 Details: [PROJECT_STATUS.md](PROJECT_STATUS.md) · [Roadmap](docs/ROADMAP.md)
 
+## Installer (Windows)
+
+Der Offline-Installer `dist\Swiffers-Setup-0.4.0.exe` (ca. 2,9 GB) enthaelt die App inklusive portablem Python, llama.cpp, Modell und WebView2-Bootstrapper. Er installiert ohne Adminrechte nach `%LOCALAPPDATA%\Programs\Swiffers` und legt Startmenue-Eintraege an.
+
+- Voraussetzung: Windows 10/11 x64, ca. 3 GB freier Speicher; empfohlen ist eine Vulkan-faehige GPU (getestet auf GTX 1050 Ti mit 4 GB VRAM)
+- WebView2 Runtime wird bei Bedarf automatisch nachinstalliert
+- Deinstallation ueber Windows-Einstellungen; `data\` und `workspace\` bleiben dabei erhalten
+- Installer neu bauen: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_installer.ps1` (erzeugt `dist\Swiffers-Setup-0.4.0.exe`)
+
 ## Schnellstart
 
 ```powershell

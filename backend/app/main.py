@@ -22,7 +22,10 @@ import re
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional
+
+if TYPE_CHECKING:
+    from backend.app.services.runtime import ModelRuntime
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -42,9 +45,7 @@ from backend.app.schemas import (
 )
 from backend.app.services import folder_picker
 from backend.app.services.db import ConversationStore
-from backend.app.services.runtime import ModelRuntime
 from backend.app.services.workspace import WorkspaceError
-from core.inference import GenerationConfig
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 WEB_INDEX = PROJECT_ROOT / "desktop" / "web" / "index.html"
@@ -157,7 +158,10 @@ def create_app(
 
         engine = LlamaEngine(PROJECT_ROOT)
     if mode == "swiffers":
-        runtime = runtime or ModelRuntime(device=device or os.environ.get("SWIFFERS_DEVICE", "auto"))
+        if runtime is None:
+            from backend.app.services.runtime import ModelRuntime
+
+            runtime = ModelRuntime(device=device or os.environ.get("SWIFFERS_DEVICE", "auto"))
     store = store or ConversationStore(_default_db_path())
 
     @asynccontextmanager
@@ -557,6 +561,8 @@ def create_app(
                     "X-Accel-Buffering": "no",
                 },
             )
+
+        from core.inference import GenerationConfig
 
         try:
             generation_config = GenerationConfig(

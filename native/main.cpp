@@ -131,9 +131,10 @@ static int FindFreePort(int start, int attempts) {
 
 static bool StartBackend(int port) {
     std::wstring python = g_app.root + L"\\.venv\\Scripts\\python.exe";
+    if (!FileExists(python)) python = g_app.root + L"\\runtime\\python.exe";
     if (!FileExists(python)) {
         MessageBoxW(nullptr,
-                    L"Python-Umgebung nicht gefunden:\n.venv\\Scripts\\python.exe\n\nBitte zuerst die Installation laut docs\\INSTALLATION.md ausfuehren.",
+                    L"Python-Umgebung nicht gefunden:\n.venv\\Scripts\\python.exe oder runtime\\python.exe\n\nBitte den Installer ausfuehren oder die Installation laut docs\\INSTALLATION.md einrichten.",
                     L"SWIFFERS", MB_ICONERROR);
         return false;
     }
